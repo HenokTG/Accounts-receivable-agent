@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* One set of names, two sets of values. Screens only ever use the names. */
+:root {
+  color-scheme: light;
+  --page: #f7f7f5;
+  --surface: #ffffff;
+  --sunken: #f1f1ee;
+  --ink: #191919;
+  --muted: #5f5f5b;
+  --line: #e4e4df;
+  --accent: #1b64be;
+  --accent-ink: #1757ac;
+  --accent-soft: #e8f1fd;
+  --mark: #257de0;
+  --good: #006c10;
+  --good-soft: #e4f4e6;
+  --warn: #7a4a00;
+  --warn-soft: #fdf0d8;
+  --bad: #b3261e;
+  --bad-soft: #fcebea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0f0f0f;
+    --surface: #191919;
+    --sunken: #232322;
+    --ink: #efefef;
+    --muted: #a3a3a0;
+    --line: #323230;
+    --accent: #2370cd;
+    --accent-ink: #84b9f3;
+    --accent-soft: #14263d;
+    --mark: #338ced;
+    --good: #53c556;
+    --good-soft: #14291a;
+    --warn: #f0b95a;
+    --warn-soft: #33270f;
+    --bad: #f28b82;
+    --bad-soft: #3a1a18;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-mark: var(--mark);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
