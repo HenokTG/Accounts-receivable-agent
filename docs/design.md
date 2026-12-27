@@ -18,7 +18,7 @@ flowchart LR
     why -->|Paid, but no match| match["Work out what it covers,<br/>ask about any gap"]
 ```
 
-You can try it with one Docker command and no accounts. The [README](../README.md) has a five-minute tour.
+You can [try it online](https://accounts-receivable-agent.onrender.com), or start it with one Docker command and no accounts. The [README](../README.md) has a five-minute tour.
 
 Sections 1 to 6 cover the product, 7 to 13 the engineering, 14 the pilot, and 15 what changed.
 
@@ -428,6 +428,8 @@ Stripe, AgentMail and Harvest are the outside services, with Gemini as the model
 | [Render](https://render.com/docs/free), woken by [cron-job.org](https://cron-job.org/en/faq/) | Runs the app, every hour | It sleeps after 15 idle minutes and takes about a minute to wake, but each call gives up after 30 seconds | Two calls an hour, a few minutes apart. One wakes the app, and the other does the work |
 | [Neon](https://neon.com/docs/introduction/plans) | Postgres | About 400 running hours a month at the smallest size | Hourly runs instead of constant polling |
 
+The [live copy](https://accounts-receivable-agent.onrender.com) runs on Render and Neon, with Gemini and a password. The other services are stand-ins there, so it has nothing outside to check and doesn’t need the hourly call.
+
 Three things have changed since the brief was written:
 
 - **Gemini 2.5 Flash** is [deprecated](https://ai.google.dev/gemini-api/docs/deprecations), so I use the newer Flash-Lite models.
@@ -465,7 +467,7 @@ I’d run a pilot with three agencies for 90 days. In the first two weeks the ag
 
 ## 15. What changed from the plan
 
-The workflows, the limits and the screens are built as planned, and nothing was cut but the hosted version. Building and testing them changed these details:
+The workflows, the limits and the screens are built as planned, and nothing was cut. Building and testing them changed these details:
 
 | Planned | Built | Why |
 | --- | --- | --- |
@@ -476,6 +478,7 @@ The workflows, the limits and the screens are built as planned, and nothing was 
 | An email that only the owner can answer waits for the owner | The customer also hears by which day a person will answer | In the first simulated conversations, most of these emails got no answer |
 | A new complaint is added to the open case | The records are checked again before the owner decides | A browser test found a decision made on half of the story |
 | An alarm for a case with no next wake-up | Postgres refuses such a case, and the alarm is for one that nobody looked at when it was due | The first can’t happen any more. The second can |
+| In the hosted version, you play the customer by email | You play the customer inside the app | You see the agent’s answer right there, and no real person can get an email |
 | 50 labelled replies | 68, and 36 of them played no part in writing the prompt | It shows that the prompt works beyond its own examples |
 
 **Assumptions.** One agency, in English and US dollars. Its customers are businesses, so consumer debt-collection law is out of scope. Public holidays count as working days. Gemini doesn’t count towards the two third-party APIs.

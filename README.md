@@ -8,6 +8,10 @@ Why this role, and how the agent was designed: [design document](docs/design.md)
 
 ## Run it
 
+**Online:** https://accounts-receivable-agent.onrender.com. Gemini reads the emails there, so it asks for a password, which I sent with the submission. It’s on a free plan, so the first page can take a minute or two. Everyone shares one demo, so if it’s already in the middle of the week, choose **Start again**.
+
+**On your computer:**
+
 ```bash
 docker compose up --build
 ```
@@ -202,12 +206,13 @@ npm run dev                     # http://localhost:5173
 
 ## Hosting it
 
-**A free public demo on [Render](https://render.com) and [Neon](https://neon.com).** It has no keys, so anyone with the link can play the week.
+**A free demo on [Render](https://render.com) and [Neon](https://neon.com),** like the [live copy](https://accounts-receivable-agent.onrender.com):
 
 1. In Neon, create a project with Postgres 17 in Frankfurt, choose **Connect** and copy the connection string.
-2. In Render, choose **New**, then **Blueprint**, then this repository. Paste the string when Render asks for `DATABASE_URL`.
+2. In Render, choose **New**, then **Blueprint**, then this repository. Paste the string when Render asks for `DATABASE_URL`. [render.yaml](render.yaml) does the rest.
+3. For Gemini, add `GEMINI_API_KEY`, `OWNER_PASSWORD` and `SESSION_SECRET` under **Environment**. Without them the demo has no keys, and anyone with the link can play the week.
 
-[render.yaml](render.yaml) does the rest. The free app sleeps after 15 quiet minutes and takes one or two minutes to wake up.
+The free app sleeps after 15 quiet minutes and takes one or two minutes to wake up.
 
 **With real services,** any host that runs a container next to Postgres will do. Set `DATABASE_URL`, `APP_URL` (with `https://`), `OWNER_PASSWORD`, `SESSION_SECRET` and your keys.
 
