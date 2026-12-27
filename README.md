@@ -202,7 +202,12 @@ npm run dev                     # http://localhost:5173
 
 ## Hosting it
 
-**A free public demo on [Render](https://render.com).** Choose **New**, then **Blueprint**, then this repository. [render.yaml](render.yaml) creates the app and its database, without any keys, so anyone with the link can play the week. The free app sleeps after 15 quiet minutes and takes one or two minutes to wake up. Its free database expires after 30 days.
+**A free public demo on [Render](https://render.com) and [Neon](https://neon.com).** It has no keys, so anyone with the link can play the week.
+
+1. In Neon, create a project with Postgres 17 in Frankfurt, choose **Connect** and copy the connection string.
+2. In Render, choose **New**, then **Blueprint**, then this repository. Paste the string when Render asks for `DATABASE_URL`.
+
+[render.yaml](render.yaml) does the rest. The free app sleeps after 15 quiet minutes and takes one or two minutes to wake up.
 
 **With real services,** any host that runs a container next to Postgres will do. Set `DATABASE_URL`, `APP_URL` (with `https://`), `OWNER_PASSWORD`, `SESSION_SECRET` and your keys.
 
