@@ -1,0 +1,38 @@
+# One command starts everything: docker compose up --build
+# Without a .env file the app runs on stand-ins for Stripe, AgentMail, Harvest and Gemini.
+name: receivables-agent
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      # Local development only: the port below is bound to this computer.
+      POSTGRES_USER: receivables
+      POSTGRES_PASSWORD: receivables
+      POSTGRES_DB: receivables
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - agency-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U receivables -d receivables"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://receivables:receivables@db:5432/receivables
+      APP_URL: ${APP_URL:-http://localhost:${APP_PORT:-8000}}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+
+volumes:
+  agency-data:

@@ -1,0 +1,98 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: backend, ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: everything but power cuts
+            tests: --ignore tests/application/test_power_cuts.py
+          - part: a power cut at every moment
+            tests: tests/application/test_power_cuts.py
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: receivables
+          POSTGRES_PASSWORD: receivables
+          POSTGRES_DB: receivables
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U receivables" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.15"
+      - run: uv sync --frozen
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest -n auto ${{ matrix.tests }}
+        env:
+          RANDOM_WEEKS: 10000
+      - name: The migration matches the models
+        run: uv run alembic upgrade head && uv run alembic check
+      - name: The API description the web app is built from is up to date
+        run: uv run python export_api.py && git diff --exit-code -- ../frontend/openapi.json
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: The generated types are up to date
+        run: npm run types && git diff --exit-code -- src/api/schema.d.ts
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  whole-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: A fresh copy starts with one command and no keys
+        run: |
+          docker compose up --build --detach --wait --wait-timeout 120
+          curl --fail --silent http://localhost:8000/healthz
+          curl --fail --silent http://localhost:8000/ | grep -q '<div id="root">'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: The Fernhill week in a real browser, at desktop and phone sizes
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run e2e

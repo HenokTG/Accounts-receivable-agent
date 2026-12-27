@@ -1,0 +1,18 @@
+# Only what the image needs. Secrets above all stay out.
+*
+!backend
+!frontend
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/.*_cache
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+backend/tests
+backend/evals
+frontend/tests
+frontend/e2e
+frontend/playwright.config.ts
+**/test-results

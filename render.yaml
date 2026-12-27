@@ -1,0 +1,21 @@
+# A free, public copy for anyone who wants to try it: in Render, choose New > Blueprint and this
+# repository. It has no keys, so it runs on the built-in stand-ins and can't reach a real person.
+services:
+  - type: web
+    name: accounts-receivable-agent
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: accounts-receivable-db
+          property: connectionString
+
+databases:
+  - name: accounts-receivable-db
+    plan: free # it expires after 30 days
+    region: frankfurt
+    postgresMajorVersion: "17"
+    ipAllowList: [] # only the app above can reach it
