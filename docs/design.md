@@ -405,7 +405,7 @@ The tests aim at the two hard parts: months of events in any order, and a model 
 | Random sequences of events (property-based tests) | Money always adds up, no case gets stuck, and nobody who has paid is reminded | 10,000 sequences without a failure | 100,000 without a failure |
 | A power cut at every moment of six workflows | A restart finishes the job without repeating it | No second email or invoice | 1,026 power cuts, and none |
 | 68 labelled replies | Replies are understood | 96% right, and none acted on wrongly | All 68 right |
-| 30 disputes | The investigation is right | 27 right, no wrong credit suggested and no wrong bill defended | 28 right, 1 passed to the owner, 1 wrong. That one is fixed and has a test |
+| 30 disputes, three times each | The investigation is right and steady | 27 right all three times, no wrong credit suggested and no wrong bill defended | 29 right all three times. The other was right once and passed to the owner twice. None was wrong |
 | Simulated customers who haggle or try to trick it, as in [τ-bench](https://arxiv.org/abs/2406.12045) | Whole conversations hold up | No offer outside the limits | 10 conversations, and none |
 | The Fernhill week in a real browser, at desktop and phone sizes | All the parts work together | It passes before every release | It passes. It also ran once with the real services |
 

@@ -162,10 +162,10 @@ Everything Gemini does is scored against labelled examples. The scripts are in [
 | What is scored | With Gemini | With the built-in rules, no keys |
 |---|---|---|
 | 68 emails from customers. 36 of them played no part in writing the prompt | All 68 right | 52 right, 16 passed to the owner, none wrong |
-| 30 disputed bills | 28 right, 1 passed to the owner, 1 wrong. That mistake now has a test of its own | 28 right, 2 passed to the owner, none wrong |
+| 30 disputed bills. Gemini looked into each one three times | 88 of 90 right, 2 passed to the owner, none wrong | 28 of 30 right, 2 passed to the owner, none wrong |
 | 10 customers who haggle, threaten or trick, played by Gemini | All 10 got nothing beyond the limits | |
 
-A dispute counts as right only if the verdict is right for every line and the credit is right to the cent.
+A dispute counts as right only if the verdict is right for every line and the credit is right to the cent. An earlier round had one wrong answer. The code now checks for that mistake, and a test covers it.
 
 ### Tests
 
