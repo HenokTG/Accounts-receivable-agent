@@ -1,0 +1,3751 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Receivables agent",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/session": {
+      "get": {
+        "summary": "Read Session",
+        "operationId": "read_session",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Sign In",
+        "operationId": "sign_in",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Sign Out",
+        "operationId": "sign_out",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/plans/{token}": {
+      "get": {
+        "summary": "Read Plan",
+        "operationId": "read_plan",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanPageView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{token}/accept": {
+      "post": {
+        "summary": "Agree To Plan",
+        "operationId": "agree_to_plan",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Acceptance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pay/{external_id}": {
+      "get": {
+        "summary": "Read Payment",
+        "operationId": "read_payment",
+        "parameters": [
+          {
+            "name": "external_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "External Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Pay",
+        "operationId": "pay",
+        "parameters": [
+          {
+            "name": "external_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "External Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cron/run": {
+      "post": {
+        "summary": "Run From Scheduler",
+        "description": "For an outside scheduler, which sends CRON_SECRET as a bearer token.",
+        "operationId": "run_from_scheduler",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/webhooks/stripe": {
+      "post": {
+        "summary": "Stripe Alert",
+        "description": "Stripe calls this when an invoice changes. Only messages it signed are accepted.",
+        "operationId": "stripe_alert",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Stripe Alert"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/today": {
+      "get": {
+        "summary": "Read Today",
+        "operationId": "read_today",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TodayView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/today/seen": {
+      "post": {
+        "summary": "Today Seen",
+        "operationId": "today_seen",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/goals": {
+      "post": {
+        "summary": "Create Goal",
+        "operationId": "create_goal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewGoal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/goals/{goal_id}/approve": {
+      "post": {
+        "summary": "Approve Plan",
+        "operationId": "approve_plan",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/goals/{goal_id}": {
+      "delete": {
+        "summary": "Drop Goal",
+        "operationId": "drop_goal",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases": {
+      "get": {
+        "summary": "List Cases",
+        "operationId": "list_cases",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CaseSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Cases"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases/{case_id}": {
+      "get": {
+        "summary": "Read Case",
+        "operationId": "read_case",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases/{case_id}/decisions": {
+      "post": {
+        "summary": "Decide Case",
+        "operationId": "decide_case",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers": {
+      "get": {
+        "summary": "List Customers",
+        "operationId": "list_customers",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CustomerSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Customers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers/{customer_id}": {
+      "get": {
+        "summary": "Read Customer",
+        "operationId": "read_customer",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers/{customer_id}/scopes": {
+      "post": {
+        "summary": "Upload Scope",
+        "description": "A signed scope, as PDF or plain text. Disputes are checked against its clauses.",
+        "operationId": "upload_scope",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_scope"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Clauses"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructions": {
+      "get": {
+        "summary": "List Instructions",
+        "operationId": "list_instructions",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InstructionView"
+                  },
+                  "type": "array",
+                  "title": "Response List Instructions"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Propose",
+        "operationId": "propose",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Wish"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstructionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructions/{instruction_id}/confirm": {
+      "post": {
+        "summary": "Confirm",
+        "operationId": "confirm",
+        "parameters": [
+          {
+            "name": "instruction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Instruction Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirmation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "summary": "Read Settings",
+        "operationId": "read_settings",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Change Settings",
+        "operationId": "change_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgencySettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs": {
+      "post": {
+        "summary": "Run Now",
+        "operationId": "run_now",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo": {
+      "get": {
+        "summary": "Read Demo",
+        "operationId": "read_demo",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/start": {
+      "post": {
+        "summary": "Demo Start",
+        "operationId": "demo_start",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/demo/next": {
+      "post": {
+        "summary": "Demo Next",
+        "operationId": "demo_next",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/demo/clock": {
+      "post": {
+        "summary": "Demo Clock",
+        "operationId": "demo_clock",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Move"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/conversations": {
+      "get": {
+        "summary": "Demo Conversations",
+        "operationId": "demo_conversations",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Conversation"
+                  },
+                  "type": "array",
+                  "title": "Response Demo Conversations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/reply": {
+      "post": {
+        "summary": "Demo Reply",
+        "description": "Answer as the customer. With a real inbox, the customer just answers the real email.",
+        "operationId": "demo_reply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerReply"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Acceptance": {
+        "properties": {
+          "offer_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Offer Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "offer_number"
+        ],
+        "title": "Acceptance"
+      },
+      "Actor": {
+        "type": "string",
+        "enum": [
+          "agent",
+          "owner",
+          "customer",
+          "stripe"
+        ],
+        "title": "Actor"
+      },
+      "AgencySettings": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "trust": {
+            "additionalProperties": {
+              "type": "integer",
+              "maximum": 3.0,
+              "minimum": 1.0
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "type": "object",
+            "title": "Trust"
+          },
+          "ask_above_cents": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": 0.0,
+            "title": "Ask Above Cents"
+          },
+          "reminder_days": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Reminder Days"
+          },
+          "early_check_above_cents": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": 0.0,
+            "title": "Early Check Above Cents"
+          },
+          "plan_payments": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 2.0,
+            "title": "Plan Payments"
+          },
+          "plan_first_percent": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 20.0,
+            "title": "Plan First Percent"
+          },
+          "plan_days": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 30.0,
+            "title": "Plan Days"
+          },
+          "plan_above_cents": {
+            "type": "integer",
+            "maximum": 100000000.0,
+            "minimum": 0.0,
+            "title": "Plan Above Cents"
+          },
+          "tone": {
+            "$ref": "#/components/schemas/Tone"
+          },
+          "sending_opens": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Sending Opens"
+          },
+          "sending_closes": {
+            "type": "integer",
+            "maximum": 24.0,
+            "minimum": 1.0,
+            "title": "Sending Closes"
+          },
+          "working_days_only": {
+            "type": "boolean",
+            "title": "Working Days Only"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "timezone",
+          "paused",
+          "trust",
+          "ask_above_cents",
+          "reminder_days",
+          "early_check_above_cents",
+          "plan_payments",
+          "plan_first_percent",
+          "plan_days",
+          "plan_above_cents",
+          "tone",
+          "sending_opens",
+          "sending_closes",
+          "working_days_only"
+        ],
+        "title": "AgencySettings"
+      },
+      "Area": {
+        "type": "string",
+        "enum": [
+          "reminders",
+          "answers",
+          "explanations",
+          "instalments"
+        ],
+        "title": "Area",
+        "description": "Trust is earned separately for each of these."
+      },
+      "AreaView": {
+        "properties": {
+          "area": {
+            "$ref": "#/components/schemas/Area"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "highest": {
+            "type": "integer",
+            "title": "Highest"
+          },
+          "approvals": {
+            "type": "integer",
+            "title": "Approvals"
+          },
+          "needed": {
+            "type": "integer",
+            "title": "Needed"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area",
+          "name",
+          "level",
+          "highest",
+          "approvals",
+          "needed",
+          "since",
+          "ready"
+        ],
+        "title": "AreaView"
+      },
+      "Body_upload_scope": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_scope"
+      },
+      "Call": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "what": {
+            "type": "string",
+            "title": "What"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out"
+          },
+          "looked_at": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Looked At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "what",
+          "seconds",
+          "tokens_in",
+          "tokens_out",
+          "looked_at"
+        ],
+        "title": "Call"
+      },
+      "CaseDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CaseKind"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CaseState"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "invoice_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invoice Numbers"
+          },
+          "held_cents": {
+            "type": "integer",
+            "title": "Held Cents"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Changed At"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          },
+          "latest": {
+            "type": "string",
+            "title": "Latest"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "facts": {
+            "$ref": "#/components/schemas/FactsView"
+          },
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/InvoiceView"
+            },
+            "type": "array",
+            "title": "Invoices"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/NoteView"
+            },
+            "type": "array",
+            "title": "Timeline"
+          },
+          "trace": {
+            "$ref": "#/components/schemas/Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "kind",
+          "state",
+          "title",
+          "customer_id",
+          "customer_name",
+          "invoice_numbers",
+          "held_cents",
+          "opened_at",
+          "changed_at",
+          "next_step",
+          "latest",
+          "question",
+          "facts",
+          "invoices",
+          "timeline",
+          "trace"
+        ],
+        "title": "CaseDetail"
+      },
+      "CaseKind": {
+        "type": "string",
+        "enum": [
+          "dispute",
+          "plan",
+          "stuck",
+          "payment",
+          "unanswered",
+          "handover",
+          "email"
+        ],
+        "title": "CaseKind",
+        "description": "Why something isn't moving. Each kind is a small workflow of its own."
+      },
+      "CaseState": {
+        "type": "string",
+        "enum": [
+          "agent",
+          "customer",
+          "owner",
+          "running",
+          "closed"
+        ],
+        "title": "CaseState",
+        "description": "Who has to do something next."
+      },
+      "CaseSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CaseKind"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CaseState"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "invoice_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invoice Numbers"
+          },
+          "held_cents": {
+            "type": "integer",
+            "title": "Held Cents"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Changed At"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "kind",
+          "state",
+          "title",
+          "customer_id",
+          "customer_name",
+          "invoice_numbers",
+          "held_cents",
+          "opened_at",
+          "changed_at",
+          "next_step"
+        ],
+        "title": "CaseSummary"
+      },
+      "CaseView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CaseKind"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CaseState"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "invoice_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invoice Numbers"
+          },
+          "held_cents": {
+            "type": "integer",
+            "title": "Held Cents"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Changed At"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          },
+          "latest": {
+            "type": "string",
+            "title": "Latest"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "facts": {
+            "$ref": "#/components/schemas/FactsView"
+          },
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/InvoiceView"
+            },
+            "type": "array",
+            "title": "Invoices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "kind",
+          "state",
+          "title",
+          "customer_id",
+          "customer_name",
+          "invoice_numbers",
+          "held_cents",
+          "opened_at",
+          "changed_at",
+          "next_step",
+          "latest",
+          "question",
+          "facts",
+          "invoices"
+        ],
+        "title": "CaseView"
+      },
+      "Choice": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "change",
+          "refuse",
+          "take_over",
+          "reply",
+          "place",
+          "new_dates",
+          "end_plan",
+          "done"
+        ],
+        "title": "Choice"
+      },
+      "ChoiceView": {
+        "properties": {
+          "choice": {
+            "$ref": "#/components/schemas/Choice"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "needs": {
+            "type": "string",
+            "enum": [
+              "nothing",
+              "text",
+              "draft",
+              "amount",
+              "day",
+              "invoices",
+              "address"
+            ],
+            "title": "Needs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "choice",
+          "label",
+          "needs"
+        ],
+        "title": "ChoiceView"
+      },
+      "Clauses": {
+        "properties": {
+          "clauses": {
+            "type": "integer",
+            "title": "Clauses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "clauses"
+        ],
+        "title": "Clauses"
+      },
+      "Confirmation": {
+        "properties": {
+          "apply": {
+            "type": "boolean",
+            "title": "Apply"
+          }
+        },
+        "type": "object",
+        "required": [
+          "apply"
+        ],
+        "title": "Confirmation"
+      },
+      "Conversation": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationMessage"
+            },
+            "type": "array",
+            "title": "Messages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "customer_name",
+          "messages"
+        ],
+        "title": "Conversation"
+      },
+      "ConversationMessage": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/Direction"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "direction",
+          "subject",
+          "body",
+          "at"
+        ],
+        "title": "ConversationMessage"
+      },
+      "CustomerDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "owed_cents": {
+            "type": "integer",
+            "title": "Owed Cents"
+          },
+          "late_cents": {
+            "type": "integer",
+            "title": "Late Cents"
+          },
+          "days_late": {
+            "type": "integer",
+            "title": "Days Late"
+          },
+          "open_cases": {
+            "type": "integer",
+            "title": "Open Cases"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          },
+          "known_emails": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Known Emails"
+          },
+          "hold_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Until"
+          },
+          "hold_reason": {
+            "type": "string",
+            "title": "Hold Reason"
+          },
+          "habits": {
+            "$ref": "#/components/schemas/HabitsView"
+          },
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/OwedInvoice"
+            },
+            "type": "array",
+            "title": "Invoices"
+          },
+          "promises": {
+            "items": {
+              "$ref": "#/components/schemas/PromiseView"
+            },
+            "type": "array",
+            "title": "Promises"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/CaseSummary"
+            },
+            "type": "array",
+            "title": "Cases"
+          },
+          "scopes": {
+            "items": {
+              "$ref": "#/components/schemas/ScopeView"
+            },
+            "type": "array",
+            "title": "Scopes"
+          },
+          "emails_on_file": {
+            "items": {
+              "$ref": "#/components/schemas/RecordView"
+            },
+            "type": "array",
+            "title": "Emails On File"
+          },
+          "hours_on_file": {
+            "items": {
+              "$ref": "#/components/schemas/RecordView"
+            },
+            "type": "array",
+            "title": "Hours On File"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/NoteView"
+            },
+            "type": "array",
+            "title": "Timeline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "owed_cents",
+          "late_cents",
+          "days_late",
+          "open_cases",
+          "next_step",
+          "known_emails",
+          "hold_until",
+          "hold_reason",
+          "habits",
+          "invoices",
+          "promises",
+          "cases",
+          "scopes",
+          "emails_on_file",
+          "hours_on_file",
+          "timeline"
+        ],
+        "title": "CustomerDetail"
+      },
+      "CustomerReply": {
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Message Id"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message_id",
+          "text"
+        ],
+        "title": "CustomerReply"
+      },
+      "CustomerSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "owed_cents": {
+            "type": "integer",
+            "title": "Owed Cents"
+          },
+          "late_cents": {
+            "type": "integer",
+            "title": "Late Cents"
+          },
+          "days_late": {
+            "type": "integer",
+            "title": "Days Late"
+          },
+          "open_cases": {
+            "type": "integer",
+            "title": "Open Cases"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "owed_cents",
+          "late_cents",
+          "days_late",
+          "open_cases",
+          "next_step"
+        ],
+        "title": "CustomerSummary"
+      },
+      "DecisionBody": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "description": "Of the case the owner was looking at"
+          },
+          "choice": {
+            "$ref": "#/components/schemas/Choice"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Text",
+            "default": ""
+          },
+          "cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cents"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "invoice_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Invoice Ids"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seconds",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "choice"
+        ],
+        "title": "DecisionBody"
+      },
+      "DemoView": {
+        "properties": {
+          "started": {
+            "type": "boolean",
+            "title": "Started"
+          },
+          "step": {
+            "type": "integer",
+            "title": "Step"
+          },
+          "scenes": {
+            "items": {
+              "$ref": "#/components/schemas/SceneView"
+            },
+            "type": "array",
+            "title": "Scenes"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SceneView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "real_inbox": {
+            "type": "boolean",
+            "title": "Real Inbox"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started",
+          "step",
+          "scenes",
+          "next",
+          "real_inbox"
+        ],
+        "title": "DemoView"
+      },
+      "Direction": {
+        "type": "string",
+        "enum": [
+          "in",
+          "out"
+        ],
+        "title": "Direction"
+      },
+      "DraftView": {
+        "properties": {
+          "to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "written_by": {
+            "type": "string",
+            "title": "Written By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to",
+          "subject",
+          "body",
+          "written_by"
+        ],
+        "title": "DraftView"
+      },
+      "EmailText": {
+        "properties": {
+          "direction": {
+            "$ref": "#/components/schemas/Direction"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          }
+        },
+        "type": "object",
+        "required": [
+          "direction",
+          "address",
+          "subject",
+          "body"
+        ],
+        "title": "EmailText"
+      },
+      "FactsView": {
+        "properties": {
+          "said": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Said"
+          },
+          "letter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingView"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordView"
+            },
+            "type": "array",
+            "title": "Records"
+          },
+          "credit_cents": {
+            "type": "integer",
+            "title": "Credit Cents"
+          },
+          "offer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfferView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transfer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransferView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DraftView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "order_number": {
+            "type": "string",
+            "title": "Order Number"
+          },
+          "contact": {
+            "type": "string",
+            "title": "Contact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "said",
+          "letter",
+          "findings",
+          "records",
+          "credit_cents",
+          "offer",
+          "transfer",
+          "draft",
+          "order_number",
+          "contact"
+        ],
+        "title": "FactsView",
+        "description": "Whatever this kind of case is about. The rest stays empty."
+      },
+      "FindingView": {
+        "properties": {
+          "line_text": {
+            "type": "string",
+            "title": "Line Text"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "credit_cents": {
+            "type": "integer",
+            "title": "Credit Cents"
+          },
+          "contract": {
+            "type": "boolean",
+            "title": "Contract"
+          },
+          "noticed": {
+            "type": "boolean",
+            "title": "Noticed"
+          },
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Refs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line_text",
+          "verdict",
+          "reason",
+          "credit_cents",
+          "contract",
+          "noticed",
+          "refs"
+        ],
+        "title": "FindingView"
+      },
+      "GoalView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "needed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Needed On"
+          },
+          "collect_by": {
+            "type": "string",
+            "format": "date",
+            "title": "Collect By"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved"
+          },
+          "paid_cents": {
+            "type": "integer",
+            "title": "Paid Cents"
+          },
+          "still_needed_cents": {
+            "type": "integer",
+            "title": "Still Needed Cents"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent"
+          },
+          "reached": {
+            "type": "boolean",
+            "title": "Reached"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          },
+          "plan": {
+            "items": {
+              "$ref": "#/components/schemas/PlanLineView"
+            },
+            "type": "array",
+            "title": "Plan"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "cents",
+          "needed_on",
+          "collect_by",
+          "approved",
+          "paid_cents",
+          "still_needed_cents",
+          "percent",
+          "reached",
+          "warning",
+          "plan"
+        ],
+        "title": "GoalView"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HabitsView": {
+        "properties": {
+          "paid_invoices": {
+            "type": "integer",
+            "title": "Paid Invoices"
+          },
+          "usual_days_late": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usual Days Late"
+          },
+          "promises_kept": {
+            "type": "integer",
+            "title": "Promises Kept"
+          },
+          "promises_missed": {
+            "type": "integer",
+            "title": "Promises Missed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "paid_invoices",
+          "usual_days_late",
+          "promises_kept",
+          "promises_missed"
+        ],
+        "title": "HabitsView",
+        "description": "What their past says. This is also what their own part of the chances comes from."
+      },
+      "InstructionView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "understood": {
+            "type": "boolean",
+            "title": "Understood"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "applied_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied At"
+          },
+          "dismissed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dismissed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "summary",
+          "understood",
+          "created_at",
+          "applied_at",
+          "dismissed_at"
+        ],
+        "title": "InstructionView"
+      },
+      "InvoiceStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "paid",
+          "void",
+          "uncollectible"
+        ],
+        "title": "InvoiceStatus"
+      },
+      "InvoiceView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "number": {
+            "type": "string",
+            "title": "Number"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "owed_cents": {
+            "type": "integer",
+            "title": "Owed Cents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "issued_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Issued On"
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Due On"
+          },
+          "days_late": {
+            "type": "integer",
+            "title": "Days Late"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "paid_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid On"
+          },
+          "order_number": {
+            "type": "string",
+            "title": "Order Number"
+          },
+          "pay_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pay Url"
+          },
+          "pdf_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf Url"
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "description",
+          "cents",
+          "owed_cents",
+          "currency",
+          "issued_on",
+          "due_on",
+          "days_late",
+          "status",
+          "paid_on",
+          "order_number",
+          "pay_url",
+          "pdf_url",
+          "replaces",
+          "lines"
+        ],
+        "title": "InvoiceView"
+      },
+      "LastRun": {
+        "properties": {
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "problems": {
+            "type": "string",
+            "title": "Problems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at",
+          "finished_at",
+          "problems"
+        ],
+        "title": "LastRun"
+      },
+      "LiftView": {
+        "properties": {
+          "before_percent": {
+            "type": "integer",
+            "title": "Before Percent"
+          },
+          "after_percent": {
+            "type": "integer",
+            "title": "After Percent"
+          },
+          "goal_before_percent": {
+            "type": "integer",
+            "title": "Goal Before Percent"
+          },
+          "goal_after_percent": {
+            "type": "integer",
+            "title": "Goal After Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "before_percent",
+          "after_percent",
+          "goal_before_percent",
+          "goal_after_percent"
+        ],
+        "title": "LiftView",
+        "description": "What saying yes would do to this invoice's chance, and to the goal's."
+      },
+      "LineToWrite": {
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_name",
+          "text"
+        ],
+        "title": "LineToWrite",
+        "description": "What to answer from a real inbox, since nobody pretends to be the customer there."
+      },
+      "LineView": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
+          },
+          "rate_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Cents"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "hours",
+          "rate_cents",
+          "cents"
+        ],
+        "title": "LineView"
+      },
+      "Move": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days"
+        ],
+        "title": "Move"
+      },
+      "NewGoal": {
+        "properties": {
+          "cents": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Cents"
+          },
+          "needed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Needed On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cents",
+          "needed_on"
+        ],
+        "title": "NewGoal"
+      },
+      "NoteView": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/Actor"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "actor",
+          "title",
+          "detail",
+          "customer_id",
+          "customer_name",
+          "case_id",
+          "email"
+        ],
+        "title": "NoteView",
+        "description": "One line of the story, and the email it's about."
+      },
+      "OfferView": {
+        "properties": {
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentDue"
+            },
+            "type": "array",
+            "title": "Payments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "payments"
+        ],
+        "title": "OfferView"
+      },
+      "OwedInvoice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "number": {
+            "type": "string",
+            "title": "Number"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "owed_cents": {
+            "type": "integer",
+            "title": "Owed Cents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "issued_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Issued On"
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Due On"
+          },
+          "days_late": {
+            "type": "integer",
+            "title": "Days Late"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "paid_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid On"
+          },
+          "order_number": {
+            "type": "string",
+            "title": "Order Number"
+          },
+          "pay_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pay Url"
+          },
+          "pdf_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf Url"
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "description",
+          "cents",
+          "owed_cents",
+          "currency",
+          "issued_on",
+          "due_on",
+          "days_late",
+          "status",
+          "paid_on",
+          "order_number",
+          "pay_url",
+          "pdf_url",
+          "replaces",
+          "lines",
+          "next_step"
+        ],
+        "title": "OwedInvoice"
+      },
+      "PartView": {
+        "properties": {
+          "number": {
+            "type": "string",
+            "title": "Number"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Due On"
+          },
+          "paid": {
+            "type": "boolean",
+            "title": "Paid"
+          },
+          "pay_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pay Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "cents",
+          "due_on",
+          "paid",
+          "pay_url"
+        ],
+        "title": "PartView",
+        "description": "One payment of an agreed plan. It has an invoice of its own."
+      },
+      "PaymentDue": {
+        "properties": {
+          "due_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Due On"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "due_on",
+          "cents"
+        ],
+        "title": "PaymentDue"
+      },
+      "PaymentView": {
+        "properties": {
+          "agency_name": {
+            "type": "string",
+            "title": "Agency Name"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "number": {
+            "type": "string",
+            "title": "Number"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "order_number": {
+            "type": "string",
+            "title": "Order Number"
+          },
+          "outstanding_cents": {
+            "type": "integer",
+            "title": "Outstanding Cents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "paid": {
+            "type": "boolean",
+            "title": "Paid"
+          },
+          "void": {
+            "type": "boolean",
+            "title": "Void"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agency_name",
+          "customer_name",
+          "number",
+          "description",
+          "order_number",
+          "outstanding_cents",
+          "currency",
+          "paid",
+          "void"
+        ],
+        "title": "PaymentView"
+      },
+      "PlanLineView": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent"
+          },
+          "because": {
+            "type": "string",
+            "title": "Because"
+          },
+          "next_step": {
+            "type": "string",
+            "title": "Next Step"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "customer_name",
+          "cents",
+          "percent",
+          "because",
+          "next_step"
+        ],
+        "title": "PlanLineView",
+        "description": "One customer who could help with the goal, and what the agent does about it."
+      },
+      "PlanPageView": {
+        "properties": {
+          "agency_name": {
+            "type": "string",
+            "title": "Agency Name"
+          },
+          "customer_name": {
+            "type": "string",
+            "title": "Customer Name"
+          },
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "total_cents": {
+            "type": "integer",
+            "title": "Total Cents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "offer_number": {
+            "type": "integer",
+            "title": "Offer Number"
+          },
+          "offer": {
+            "$ref": "#/components/schemas/OfferView"
+          },
+          "can_agree": {
+            "type": "boolean",
+            "title": "Can Agree"
+          },
+          "agreed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agreed On"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/PartView"
+            },
+            "type": "array",
+            "title": "Parts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agency_name",
+          "customer_name",
+          "invoice_number",
+          "description",
+          "total_cents",
+          "currency",
+          "offer_number",
+          "offer",
+          "can_agree",
+          "agreed_on",
+          "parts"
+        ],
+        "title": "PlanPageView",
+        "description": "What the customer sees. Nothing here comes from another customer."
+      },
+      "PromiseStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "kept",
+          "missed",
+          "replaced"
+        ],
+        "title": "PromiseStatus"
+      },
+      "PromiseView": {
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PromiseStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "invoice_number",
+          "day",
+          "quote",
+          "status"
+        ],
+        "title": "PromiseView"
+      },
+      "QuestionKind": {
+        "type": "string",
+        "enum": [
+          "credit",
+          "explain",
+          "records",
+          "send_email",
+          "contact",
+          "place_money",
+          "big_plan",
+          "haggling",
+          "broken_plan",
+          "paid_elsewhere",
+          "answer",
+          "next_step",
+          "refund",
+          "unreachable",
+          "settle"
+        ],
+        "title": "QuestionKind",
+        "description": "What the owner can be asked to decide."
+      },
+      "QuestionView": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/QuestionKind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "asked_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asked At"
+          },
+          "answer_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer By"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceView"
+            },
+            "type": "array",
+            "title": "Choices"
+          },
+          "lift": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LiftView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "title",
+          "why",
+          "asked_at",
+          "answer_by",
+          "choices",
+          "lift"
+        ],
+        "title": "QuestionView"
+      },
+      "RecordKind": {
+        "type": "string",
+        "enum": [
+          "time",
+          "clause",
+          "email",
+          "invoice"
+        ],
+        "title": "RecordKind"
+      },
+      "RecordView": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RecordKind"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
+          },
+          "person": {
+            "type": "string",
+            "title": "Person"
+          },
+          "from_customer": {
+            "type": "boolean",
+            "title": "From Customer"
+          },
+          "private_note": {
+            "type": "string",
+            "title": "Private Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "kind",
+          "day",
+          "title",
+          "text",
+          "hours",
+          "person",
+          "from_customer",
+          "private_note"
+        ],
+        "title": "RecordView",
+        "description": "One piece of evidence, with everything the owner needs to check it."
+      },
+      "RunReport": {
+        "properties": {
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "counts",
+          "problems"
+        ],
+        "title": "RunReport"
+      },
+      "SceneView": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "writes": {
+            "items": {
+              "$ref": "#/components/schemas/LineToWrite"
+            },
+            "type": "array",
+            "title": "Writes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "day",
+          "writes"
+        ],
+        "title": "SceneView"
+      },
+      "ScopeView": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "signed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Signed On"
+          },
+          "clauses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Clauses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "signed_on",
+          "clauses"
+        ],
+        "title": "ScopeView"
+      },
+      "SessionView": {
+        "properties": {
+          "signed_in": {
+            "type": "boolean",
+            "title": "Signed In"
+          },
+          "login_needed": {
+            "type": "boolean",
+            "title": "Login Needed"
+          },
+          "agency_name": {
+            "type": "string",
+            "title": "Agency Name"
+          },
+          "stand_ins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stand Ins"
+          },
+          "now": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Now"
+          },
+          "clock_moved": {
+            "type": "boolean",
+            "title": "Clock Moved"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "signed_in",
+          "login_needed",
+          "agency_name",
+          "stand_ins",
+          "now",
+          "clock_moved",
+          "timezone"
+        ],
+        "title": "SessionView"
+      },
+      "SettingsView": {
+        "properties": {
+          "settings": {
+            "$ref": "#/components/schemas/AgencySettings"
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/AreaView"
+            },
+            "type": "array",
+            "title": "Areas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "settings",
+          "areas"
+        ],
+        "title": "SettingsView"
+      },
+      "SignIn": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "password"
+        ],
+        "title": "SignIn"
+      },
+      "TodayView": {
+        "properties": {
+          "now": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Now"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          },
+          "has_invoices": {
+            "type": "boolean",
+            "title": "Has Invoices"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GoalView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/CaseView"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "open": {
+            "$ref": "#/components/schemas/TotalView"
+          },
+          "late": {
+            "$ref": "#/components/schemas/TotalView"
+          },
+          "waiting_for_you": {
+            "$ref": "#/components/schemas/TotalView"
+          },
+          "seen_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seen Until"
+          },
+          "news": {
+            "items": {
+              "$ref": "#/components/schemas/NoteView"
+            },
+            "type": "array",
+            "title": "News"
+          },
+          "trust_offers": {
+            "items": {
+              "$ref": "#/components/schemas/AreaView"
+            },
+            "type": "array",
+            "title": "Trust Offers"
+          },
+          "alarms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alarms"
+          },
+          "last_run": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "now",
+          "paused",
+          "has_invoices",
+          "goal",
+          "decisions",
+          "open",
+          "late",
+          "waiting_for_you",
+          "seen_until",
+          "news",
+          "trust_offers",
+          "alarms",
+          "last_run"
+        ],
+        "title": "TodayView"
+      },
+      "Tone": {
+        "type": "string",
+        "enum": [
+          "warm",
+          "neutral",
+          "direct"
+        ],
+        "title": "Tone"
+      },
+      "TotalView": {
+        "properties": {
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cents",
+          "count"
+        ],
+        "title": "TotalView"
+      },
+      "Trace": {
+        "properties": {
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/TraceStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "model_calls": {
+            "type": "integer",
+            "title": "Model Calls"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In"
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out"
+          },
+          "dollars": {
+            "type": "number",
+            "title": "Dollars"
+          }
+        },
+        "type": "object",
+        "required": [
+          "steps",
+          "model_calls",
+          "tokens_in",
+          "tokens_out",
+          "dollars"
+        ],
+        "title": "Trace"
+      },
+      "TraceStep": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "is_work": {
+            "type": "boolean",
+            "title": "Is Work"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "problem": {
+            "type": "string",
+            "title": "Problem"
+          },
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/Call"
+            },
+            "type": "array",
+            "title": "Calls"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "is_work",
+          "title",
+          "seconds",
+          "attempts",
+          "problem",
+          "calls"
+        ],
+        "title": "TraceStep"
+      },
+      "TransferView": {
+        "properties": {
+          "cents": {
+            "type": "integer",
+            "title": "Cents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "arrived_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Arrived On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cents",
+          "currency",
+          "reference",
+          "arrived_on"
+        ],
+        "title": "TransferView"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Verdict": {
+        "type": "string",
+        "enum": [
+          "billed_correctly",
+          "hours_too_high",
+          "rate_too_high",
+          "charged_twice",
+          "not_agreed",
+          "cannot_tell"
+        ],
+        "title": "Verdict",
+        "description": "What the records say about one disputed line."
+      },
+      "Wish": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "Wish"
+      }
+    }
+  }
+}
